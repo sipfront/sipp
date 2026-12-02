@@ -379,6 +379,11 @@ bool call::gotoLabel(const char *label)
         }
         verify_pending = 0;
     }
+    /* So are a <timewait> it was in -- a connection that closes at the label
+     * is a failure there, not the end of a call that was done -- and the
+     * request it would send again on a connection made anew. */
+    timewait = false;
+    last_send_unanswered = false;
 
     msg_index = index;
     if (pastLastMessage()) {
